@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Running</title>
+<!-- Open this file in a browser. Both diagrams must render and the title must change to PASS. -->
+<div class="mermaid">graph LR
+  A[Start] --> B[End]</div>
+<div class="mermaid">flowchart LR
+  A@{ shape: rect, label: "Input" } --> B@{ shape: doc, label: "Report" }</div>
+<pre id="result"></pre>
+<script src="../app/_static/mermaid.min.js"></script>
+<script>
+  async function check() {
+    mermaid.initialize({ startOnLoad: false })
+    const diagrams = document.querySelectorAll('.mermaid')
+    await mermaid.init(undefined, diagrams)
+    for (const [i, label] of ['End', 'Report'].entries()) {
+      const svg = diagrams[i].querySelector('svg')
+      if (!svg || !svg.textContent.includes(label) || svg.querySelector('.error-icon')) {
+        throw new Error('Expected a diagram with the label ' + label)
+      }
+    }
+    document.title = 'PASS'
+  }
+  check().catch(error => {
+    document.title = 'FAIL'
+    document.getElementById('result').textContent = error.message
+  })
+</script>
